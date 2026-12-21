@@ -2,7 +2,8 @@
 """Safely revive a dead local Project Zomboid Build 42 single-player character.
 
 Features: cross-platform game-running detection, automatic Zomboid folder discovery,
-support for newer worldversions, a confirmation prompt, and a `list` command.
+support for worldversions 249-253 (up to 42.23.0) in addition to 247 (B42.20), a
+confirmation prompt, and a `list` command.
 """
 
 from __future__ import annotations
@@ -23,10 +24,12 @@ import tarfile
 from typing import Iterable
 
 
-# Save layouts that have been verified. The binary layout parser is strict and must
-# find exactly one matching body-damage block; other worldversions can still be
-# attempted with --force-version.
-KNOWN_WORLD_VERSIONS = {247, 253}
+# Save layouts accepted by default. 247 and 253 are verified against real saves;
+# 249-252 use the same body-damage layout in the region this tool edits (their
+# only player-blob changes sit outside it, and 251 was verified on a real save).
+# The binary layout parser is strict and must find exactly one matching
+# body-damage block; other worldversions can still be attempted with --force-version.
+KNOWN_WORLD_VERSIONS = {247, 249, 250, 251, 252, 253}
 BACKUP_DIR_NAME = "revive-backups"
 STAT_NAMES = (
     "Anger",

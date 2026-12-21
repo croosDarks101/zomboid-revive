@@ -8,13 +8,16 @@ character's body health is 0. This tool rewrites that blob to full health, clear
 bleeding, bites, zombie infection, fever and food sickness, then verifies everything.
 
 Features: cross-platform game-running detection, automatic Zomboid folder discovery, support for
-worldversion 253 (42.23.0) in addition to 247 (B42.20), a confirmation prompt, and a `list` command.
+worldversions 249–253 (up to 42.23.0) in addition to 247 (B42.20), a confirmation prompt, and a
+`list` command.
 
 ## Requirements
 
 - Python 3.8 or newer (standard library only — nothing to `pip install`)
 - Project Zomboid **closed** while the tool runs
-- A local single-player save (Build 42). Tested on worldversion 247 and 253 (game 42.23.0).
+- A local single-player save (Build 42, worldversion 247 or 249–253). Tested on 247 and 253
+  (game 42.23.0); 249–252 use the same layout for the body-damage data this tool edits.
+  Build 41 saves (worldversion 195) are not supported.
 
 ## Windows: easiest way
 
@@ -90,8 +93,9 @@ To undo: close the game, then copy `players.db.before` over
 
 - Local single-player only (`localPlayers` table). Multiplayer/server characters are not supported.
 - Does not resurrect characters stored only in `networkPlayers`.
-- Only works with the Build 42 player-blob layout. If a future game update changes it, the strict
-  parser will refuse instead of guessing — run `list` / `inspect` to check.
+- Only works with the Build 42 player-blob layout (worldversion 247 and 249–253 accepted by
+  default). Build 41 saves are not supported. If a future game update changes the layout, the
+  strict parser will refuse instead of guessing — run `list` / `inspect` to check.
 - Clears zombie infection so a bite cannot kill the character again. If you *wanted* to stay
   infected, do not use this.
 - If the save cannot be backed up, nothing is changed.
